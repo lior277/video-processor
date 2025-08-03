@@ -1,0 +1,32 @@
+# Video Processing Pipeline Configuration
+
+database:
+  host: localhost
+  port: 5432
+  database: video_processing
+  user: postgres
+  password: postpass
+  max_connections: 10
+  max_concurrent_queries: 3
+
+supported_extensions:
+  - .mp4
+  - .avi
+  - .mov
+  - .mkv
+  - .wmv
+
+folders:
+  input: C:\video_files\to_be_processed
+  processed: C:\video_files\processed
+  pose_data: C:\video_files\processed\pose_data
+
+scan_interval_sec: 60
+
+pose_extractor:
+  skip_interval: 10  # process every 10th frame
+  model_path: yolov8n-pose.pt
+
+archival:
+  enabled: true
+  days_old: 7
